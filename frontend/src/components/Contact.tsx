@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Mail, Send } from 'lucide-react';
-import { mockData } from '../mockData';
+import { mockData } from '../mockData.ts';
 
 const Contact: React.FC = () => {
   const { contact } = mockData;
