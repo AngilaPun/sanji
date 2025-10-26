@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Quote } from 'lucide-react';
-import { mockData } from '../mockData';
+import { mockData } from '../mockData.ts';
 
 const Testimonials: React.FC = () => {
   const { testimonials } = mockData;
