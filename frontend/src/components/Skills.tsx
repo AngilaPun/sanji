@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { mockData } from '../mockData';
+import { mockData } from '../mockData.ts';
 
 const Skills: React.FC = () => {
   const { skills } = mockData;
