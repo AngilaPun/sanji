@@ -49,7 +49,7 @@ const About: React.FC = () => {
             </motion.div>
 
             {/* Description */}
-            <p className="text-xl md:text-2xl leading-relaxed text-gray-400 font-light">
+            <p className="text-xl md:text-2xl leading-relaxed font-light" style={{ color: 'var(--text-secondary)' }}>
               {about.description}
             </p>
           </motion.div>
