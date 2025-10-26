@@ -22,7 +22,10 @@ const Hero: React.FC = () => {
           {/* Ultra-large typography */}
           <h1 
             className="text-[4rem] sm:text-[6rem] md:text-[8rem] lg:text-[11rem] xl:text-[14rem] font-bold leading-[0.85] tracking-tight"
-            style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}
+            style={{ 
+              fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif',
+              color: 'var(--text-primary)'
+            }}
           >
             <motion.span 
               className="block"
@@ -33,7 +36,7 @@ const Hero: React.FC = () => {
               Zerniq
             </motion.span>
             <motion.span 
-              className="block bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-500"
+              className="block bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-purple-600"
               initial={{ opacity: 0, x: 60 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
@@ -47,7 +50,8 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="text-2xl md:text-3xl lg:text-4xl max-w-4xl text-gray-400 font-light leading-relaxed"
+            className="text-2xl md:text-3xl lg:text-4xl max-w-4xl font-light leading-relaxed"
+            style={{ color: 'var(--text-secondary)' }}
           >
             {hero.tagline}
           </motion.p>
@@ -65,9 +69,13 @@ const Hero: React.FC = () => {
                 href={button.href}
                 className={`group relative px-10 py-5 text-lg font-medium rounded-full overflow-hidden transition-all duration-300 ${
                   index === 0
-                    ? 'bg-white text-black hover:bg-gray-100'
-                    : 'border-2 border-white/20 text-white hover:border-white/40'
+                    ? 'bg-black text-white hover:bg-gray-800'
+                    : 'border-2 hover:bg-black/5'
                 }`}
+                style={index === 1 ? { 
+                  borderColor: 'var(--border-color)',
+                  color: 'var(--text-primary)'
+                } : {}}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -89,7 +97,7 @@ const Hero: React.FC = () => {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <ArrowDown className="w-6 h-6 text-gray-500" />
+          <ArrowDown className="w-6 h-6" style={{ color: 'var(--text-secondary)' }} />
         </motion.div>
       </motion.div>
     </section>
