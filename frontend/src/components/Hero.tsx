@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
-import { mockData } from '../mockData';
+import { mockData } from '../mockData.ts';
 
 const Hero: React.FC = () => {
   const { hero } = mockData;
