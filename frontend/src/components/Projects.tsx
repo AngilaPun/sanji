@@ -1,159 +1,116 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { mockData } from '../mockData.ts';
 
 const Projects: React.FC = () => {
   const { projects } = mockData;
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const [hoveredId, setHoveredId] = useState<number | null>(null);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 100,
-        damping: 12
-      }
-    }
-  };
 
   return (
-    <section id="projects" ref={ref} className="min-h-screen flex items-center justify-center px-6 py-20">
-      <div className="max-w-7xl mx-auto w-full">
+    <section id="projects" ref={ref} className="min-h-screen flex items-center justify-center px-6 md:px-12 lg:px-24 py-32">
+      <div className="max-w-[1600px] mx-auto w-full">
+        {/* Section Title */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 60 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-24"
         >
-          <h2 className="text-5xl md:text-7xl font-bold mb-4">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400">
-              Cosmic Creations
-            </span>
+          <h2 
+            className="text-[3.5rem] md:text-[5rem] lg:text-[7rem] font-bold leading-[0.9]"
+            style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif' }}
+          >
+            <span className="block">Selected</span>
+            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-cyan-400">Work</span>
           </h2>
-          <p className="text-xl text-gray-400">Ventures into the digital multiverse</p>
         </motion.div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
-        >
-          {projects.map((project) => (
+        {/* Projects List */}
+        <div className="space-y-32">
+          {projects.map((project, index) => (
             <motion.div
               key={project.id}
-              variants={itemVariants}
-              className="group relative rounded-2xl overflow-hidden cursor-pointer"
-              onHoverStart={() => setHoveredId(project.id)}
-              onHoverEnd={() => setHoveredId(null)}
-              whileHover={{ y: -8 }}
+              initial={{ opacity: 0, y: 80 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ 
+                duration: 1, 
+                delay: index * 0.2,
+                ease: [0.16, 1, 0.3, 1]
+              }}
+              className="group cursor-pointer"
             >
-              {/* Project image */}
-              <div className="relative h-80 overflow-hidden">
-                <motion.img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                  animate={{
-                    scale: hoveredId === project.id ? 1.1 : 1
-                  }}
-                  transition={{ duration: 0.6, ease: 'easeOut' }}
-                />
-                
-                {/* Gradient overlay */}
-                <motion.div
-                  className="absolute inset-0"
-                  style={{
-                    background: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%)'
-                  }}
-                  animate={{
-                    opacity: hoveredId === project.id ? 1 : 0.8
-                  }}
-                />
+              <div className={`grid lg:grid-cols-2 gap-12 items-center ${
+                index % 2 === 1 ? 'lg:flex-row-reverse' : ''
+              }`}>
+                {/* Image */}
+                <motion.div 
+                  className={`relative overflow-hidden rounded-3xl aspect-[4/3] ${
+                    index % 2 === 1 ? 'lg:order-2' : ''
+                  }`}
+                  whileHover={{ scale: 0.98 }}
+                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <motion.img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </motion.div>
 
-                {/* Animated border glow */}
-                <motion.div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100"
-                  style={{
-                    boxShadow: '0 0 30px rgba(0, 245, 255, 0.5), inset 0 0 30px rgba(153, 69, 255, 0.3)'
-                  }}
-                  transition={{ duration: 0.3 }}
-                />
-              </div>
+                {/* Content */}
+                <div className={`space-y-6 ${
+                  index % 2 === 1 ? 'lg:order-1' : ''
+                }`}>
+                  {/* Project number */}
+                  <motion.span 
+                    className="text-6xl md:text-7xl font-light text-gray-700"
+                    initial={{ opacity: 0 }}
+                    animate={isInView ? { opacity: 1 } : {}}
+                    transition={{ delay: index * 0.2 + 0.3 }}
+                  >
+                    0{project.id}
+                  </motion.span>
 
-              {/* Content */}
-              <motion.div
-                className="absolute bottom-0 left-0 right-0 p-6"
-                initial={{ y: 20 }}
-                animate={{
-                  y: hoveredId === project.id ? 0 : 20
-                }}
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <h3 className="text-3xl font-bold text-white group-hover:text-cyan-400 transition-colors duration-300">
+                  {/* Title */}
+                  <h3 className="text-4xl md:text-5xl lg:text-6xl font-bold group-hover:text-cyan-400 transition-colors duration-300">
                     {project.title}
                   </h3>
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{
-                      opacity: hoveredId === project.id ? 1 : 0,
-                      x: hoveredId === project.id ? 0 : -10
-                    }}
-                    transition={{ duration: 0.3 }}
+
+                  {/* Description */}
+                  <p className="text-xl md:text-2xl text-gray-400 font-light leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-3 pt-4">
+                    {project.tags.map((tag, tagIndex) => (
+                      <span
+                        key={tagIndex}
+                        className="px-4 py-2 text-sm font-medium rounded-full bg-white/5 border border-white/10 text-gray-400"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* CTA */}
+                  <motion.button
+                    className="inline-flex items-center gap-2 text-lg font-medium text-cyan-400 group-hover:gap-4 transition-all duration-300"
+                    whileHover={{ x: 4 }}
                   >
-                    <ExternalLink className="w-6 h-6 text-cyan-400" />
-                  </motion.div>
+                    View Project
+                    <ArrowUpRight className="w-5 h-5" />
+                  </motion.button>
                 </div>
-
-                <motion.p
-                  className="text-gray-300 mb-4 text-base"
-                  initial={{ opacity: 0 }}
-                  animate={{
-                    opacity: hoveredId === project.id ? 1 : 0
-                  }}
-                  transition={{ duration: 0.3, delay: 0.1 }}
-                >
-                  {project.description}
-                </motion.p>
-
-                <motion.div
-                  className="flex flex-wrap gap-2"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{
-                    opacity: hoveredId === project.id ? 1 : 0.7,
-                    y: hoveredId === project.id ? 0 : 10
-                  }}
-                  transition={{ duration: 0.3, delay: 0.2 }}
-                >
-                  {project.tags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="px-3 py-1 text-sm rounded-full border border-cyan-400/30 bg-cyan-400/10 text-cyan-400"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </motion.div>
-              </motion.div>
+              </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
